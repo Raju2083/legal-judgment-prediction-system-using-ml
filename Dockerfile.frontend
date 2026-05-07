@@ -1,0 +1,49 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# System deps
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install only frontend dependencies
+RUN pip install --upgrade pip && \
+    pip install --no-cache-dir \
+    streamlit>=1.28.0 \
+    streamlit-extras>=0.3.5 \
+    plotly>=5.17.0 \
+    httpx>=0.25.0 \
+    watchdog>=3.0.0
+
+# Copy only the frontend source
+COPY legal_judgment_prediction_system/frontend/ ./legal_judgment_prediction_system/frontend/
+COPY legal_judgment_prediction_system/config.py ./legal_judgment_prediction_system/config.py
+COPY legal_judgment_prediction_system/__init__.py* ./legal_judgment_prediction_system/ 2>/dev/null || true
+
+# Streamlit config — disable telemetry, set server options
+RUN mkdir -p /root/.streamlit
+RUN echo '\
+[server]\n\
+headless = true\n\
+address = "0.0.0.0"\n\
+port = 8501\n\
+enableCORS = false\n\
+enableXsrfProtection = false\n\
+\n\
+[browser]\n\
+gatherUsageStats = false\n\
+' > /root/.streamlit/config.toml
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    API_BASE_URL=http://backend:8000
+
+EXPOSE 8501
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"
+
+CMD ["streamlit", "run", "legal_judgment_prediction_system/frontend/app.py", \
+     "--server.port=8501", "--server.address=0.0.0.0"]

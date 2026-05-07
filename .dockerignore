@@ -1,0 +1,52 @@
+# Git
+.git/
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Large data & model files (mount these as volumes instead)
+*.xlsx
+*.xls
+*.csv
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.bin
+*.h5
+*.npy
+*.npz
+*.faiss
+
+# Logs & temp
+logs/
+tmp/
+*.log
+dataset_preview.txt
+dataset_check_output.txt
+
+# Cache
+.cache/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Docker files themselves
+Dockerfile*
+docker-compose*.yml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
