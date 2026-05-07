@@ -1,0 +1,91 @@
+# ─── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+wheels/
+
+# ─── Virtual Environments ──────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# ─── Jupyter / IPython ─────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ─── Large Data & Model Files ──────────────────────────────────────────────
+*.csv
+*.xlsx
+*.xls
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.bin
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.parquet
+*.feather
+*.arrow
+*.safetensors
+
+# ─── Embeddings & Retrieval Indexes ────────────────────────────────────────
+legal_judgment_prediction_system/embeddings/
+legal_judgment_prediction_system/retrieval/
+legal_judgment_prediction_system/models/
+
+# ─── Logs & Temp ───────────────────────────────────────────────────────────
+*.log
+legal_judgment_prediction_system/logs/
+legal_judgment_prediction_system/tmp/
+legal_judgment_prediction_system/dataset_check_output.txt
+legal_judgment_prediction_system/dataset_preview.txt
+
+# ─── Cache ─────────────────────────────────────────────────────────────────
+.cache/
+legal_judgment_prediction_system/.cache/
+legal_judgment_prediction_system/.pytest_cache/
+.pytest_cache/
+*.pyc
+
+# ─── IDE / Editor ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ─── Secrets / Env vars ────────────────────────────────────────────────────
+.env
+.env.*
+secrets.yaml
+secrets.json
+
+# ─── OS ────────────────────────────────────────────────────────────────────
+desktop.ini
+
+# ─── Streamlit ─────────────────────────────────────────────────────────────
+.streamlit/secrets.toml
+
+# ─── Misc ──────────────────────────────────────────────────────────────────
+legal_judgment_prediction_system/{data,models,embeddings,retrieval,src,api,frontend,tests,logs,scripts}/
